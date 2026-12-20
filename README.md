@@ -12,8 +12,8 @@ ReXGlue translates the game's executable. The app reads heists, movies and sound
 
 | Area | Observed behavior |
 | --- | --- |
+| iPhone Duo | The safe house from its briefing to the hidden basement at 60 FPS, the game's cap; losing the foreground for 6.8 seconds and returning |
 | macOS | Title, menus, Crime.net Offline, inventory and skills. Progress saved and loaded after a relaunch. Every heist on the disc opened, including the six escapes and the safe house, and visited for about 70 seconds with the police called: 27 visits without a crash. The renderer paused and resumed |
-| iPhone Duo | Installed with its disc image; not opened |
 | Disc | The executable's hash verified |
 
 The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all of these ports.
@@ -21,7 +21,7 @@ The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all o
 ### Known issues
 
 - Crime.net needs Xbox LIVE. The game says so and returns to the menu. Crime.net Offline plays the same heists with the computer-controlled crew.
-- No heist has been played from start to finish. The visits on the Mac moved the player from room to room by command.
+- No heist has been played from start to finish. On the phone only the safe house has been played. The visits on the Mac moved the player from room to room by command.
 - Election Day appears in the game's tables, but its levels are not on this disc and the game does not offer it.
 ## How it works
 
@@ -167,6 +167,8 @@ In Settings, **Background shader compilation** takes effect after fully closing 
 
 The game runs at the cap chosen in Settings: 60 frames per second, or 30.
 
+On an iPhone Duo, a first launch of 4.5 minutes at thermal level 2 (hot) played the safe house. Its 30 windows of 300 frames averaged 59.9 FPS, 26 of them at 59.9 FPS or more and the lowest at 59.1, and the longest frame took 43 ms. The GPU was 42–85% busy, and the game kept about one processor core busy. The app used at most 943 MB of memory. The first launch built 1,149 stored pipelines in 10.2 s, and the session needed no pipeline that was not stored.
+
 On an Apple Silicon Mac, muted and with the cap at 60, heists ran at 60.0 FPS in windows of 300 frames with the GPU 11–15% busy. Without a cap they ran at 76–103 FPS. The process used 1.9–2.1 GB of memory.
 
 ## Technical notes
@@ -203,7 +205,7 @@ The renderer's iOS default (`fast`) and `strict` were compared on the Mac in the
 
 ### Leaving the app
 
-On iOS the app asks the Metal driver to finish its work and stop (`RexMetalSetPaused`) when it loses the foreground, and resumes it on return. On the Mac the scripted gamepad makes the same call: pauses of 5 s, 0.2 s, 0.1 s and 45 s during a heist each reported the GPU idle, and play went on afterwards.
+On iOS the app asks the Metal driver to finish its work and stop (`RexMetalSetPaused`) when it loses the foreground, and resumes it on return. On the Mac the scripted gamepad makes the same call: pauses of 5 s, 0.2 s, 0.1 s and 45 s during a heist each reported the GPU idle, and play went on afterwards. On the phone the app lost the foreground for 6.8 s and was back at 59.1 FPS in its first full window and at 60.0 FPS from the next.
 
 ### Runtime patches
 
