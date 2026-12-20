@@ -1,0 +1,13 @@
+{
+  "title": "PAYDAY 2",
+  "title_id": "464F0800",
+  "version": "0.0.0.2",
+  "discs": {
+    "1": {
+      "media_id": "53E88EFA",
+      "executables": {
+        "default.xex": "34364d3e03f0ea3d2d738c744d28d3664370e19515438b5b26c79445c30743b1"
+      }
+    }
+  }
+}

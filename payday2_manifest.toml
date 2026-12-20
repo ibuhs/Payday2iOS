@@ -1,0 +1,26 @@
+template_dir = "templates"
+
+[project]
+name = "payday2"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp (default.xex 0.0.0.2), found by their register save and restore
+# (std r13,152(r3) / ld r13,152(r7)) before the first run. The engine's Lua uses them.
+setjmp_address = 0x82B97040
+longjmp_address = 0x82B96D20
+
+[vector_math]
+vexptefp = "exact"
+
+# A row of 8-byte adjustor thunks jumps to one shared body in their middle; the analyzer had merged
+# the body into the first thunk.
+[functions]
+"0x824C6538" = { size = 0x8 }
+"0x824C6540" = { size = 0x8 }
+"0x824C6548" = { size = 0x8 }
+"0x824C6550" = { size = 0x8 }
+"0x824C6558" = { size = 0x18 }
