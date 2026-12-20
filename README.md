@@ -16,6 +16,8 @@ ReXGlue translates the game's executable. The app reads heists, movies and sound
 | iPhone Duo | Installed with its disc image; not opened |
 | Disc | The executable's hash verified |
 
+The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all of these ports.
+
 ### Known issues
 
 - Crime.net needs Xbox LIVE. The game says so and returns to the menu. Crime.net Offline plays the same heists with the computer-controlled crew.
